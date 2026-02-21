@@ -1,17 +1,18 @@
 # Open Community
 
-An open platform that combines AI-powered [Service Agents](docs/service-agent.md) with the [Open Learn](docs/open-learn.md) educational framework to create community-driven, conversational learning experiences.
+An open platform for building **community-driven knowledge projects** — where structured learning, AI-powered conversation, and human connection work together.
 
-## Vision
-
-This project brings together two systems:
-
-- **[Service Agent (SA)](docs/service-agent.md)** — AI conversational agents that replace traditional websites, serving knowledge through chat, voice, and agent-to-agent APIs ([source](https://github.com/felixboehm/intelligent-web))
-- **[Open Learn](docs/open-learn.md)** — A static, topic-based learning platform with audio, assessments, progress tracking, and an extensible workshop system ([source](https://github.com/felixboehm/open-learn))
-
-By combining these, Open Community aims to enable AI-assisted learning experiences where Service Agents can teach, assess, and adapt to learners — while Open Learn provides the structured content and progress framework.
+Any community project can use this infrastructure to curate knowledge, personalize it through AI dialogue, and connect people around shared values. The platform is generic. The content is yours.
 
 ## Documentation
 
-- [Service Agent](docs/service-agent.md) — Architecture, API, and concepts of the SA system
-- [Open Learn](docs/open-learn.md) — Content model, composables, and features of the learning platform
+### Platform
+- [Vision](docs/vision.md) — Why this exists and what it enables
+- [Architecture](docs/architecture.md) — How the platform works, integration between components, and how to create a project
+
+### Building Blocks
+- [Open Learn](docs/open-learn.md) — Static learning platform for workshops, assessments, audio, and progress tracking ([source](https://github.com/felixboehm/open-learn))
+- [Service Agent](docs/service-agent.md) — AI conversational agents serving knowledge through chat, voice, and API ([source](https://github.com/felixboehm/intelligent-web))
+
+### Use Cases
+- [Bindungsdorf](docs/use-cases/bindungsdorf/) — The first realization: rediscovering binding, rituals, and village functions for modern life
