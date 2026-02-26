@@ -2,36 +2,40 @@
 
 ## Overview
 
-Open Community combines two existing open-source systems and defines the integration layer between them.
+Open Community combines existing open-source systems with new integration and community layers into an interconnected ecosystem.
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    USER / BROWSER                        │
-└──────────────┬────────────────────────┬─────────────────┘
-               │                        │
-               ▼                        ▼
-┌──────────────────────┐    ┌───────────────────────────┐
-│     OPEN LEARN       │    │     SERVICE AGENT         │
-│  (Content & Learning │───▶│  (AI Coach & Backend)     │
-│   Platform)          │    │                           │
-│                      │◀───│                           │
-│  - Workshops/Lessons │    │  - Knowledge base         │
-│  - Module catalog    │    │  - Personalized guidance  │
-│  - Assessments       │    │  - Module adaptation      │
-│  - Progress tracking │    │  - Gap detection          │
-└──────────────────────┘    └───────────────────────────┘
-               │                        │
-               └────────────┬───────────┘
-                            │
-                            ▼
-               ┌────────────────────────┐
-               │   COMMUNITY LAYER      │
-               │   (to be defined)      │
-               │                        │
-               │  - Groups              │
-               │  - Local circles       │
-               │  - Values profiles     │
-               └────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│                      USER / BROWSER                          │
+│                                                              │
+│              Decentralized Identity (GunDB SEA)              │
+│              Portable profile, values, progress              │
+└──────┬────────────────┬───────────────────┬─────────────────┘
+       │                │                   │
+       ▼                ▼                   ▼
+┌────────────┐  ┌──────────────┐  ┌──────────────────────────┐
+│ OPEN LEARN │  │   SERVICE    │  │     COMMUNITY LAYER      │
+│            │─▶│   AGENT      │  │                          │
+│ - Workshops│  │              │  │  - Values profiles       │
+│ - Modules  │◀─│ - Knowledge  │  │  - Local matching        │
+│ - Assess-  │  │ - Dialogue   │  │  - Events & meetups      │
+│   ments    │  │ - Adaptation │  │  - Governance & decisions │
+│ - Progress │  │ - Gaps       │  │  - Resource sharing      │
+└────────────┘  └──────────────┘  └──────────────────────────┘
+       │                │                   │
+       └────────────────┼───────────────────┘
+                        │
+                        ▼
+          ┌──────────────────────────┐
+          │   AGENT NAME SYSTEM      │
+          │   (ANS)                  │
+          │                          │
+          │  - Project registry      │
+          │  - Cross-project         │
+          │    discovery             │
+          │  - Agent-to-agent        │
+          │    communication         │
+          └──────────────────────────┘
 ```
 
 ## Building Blocks
@@ -60,9 +64,27 @@ An AI conversational agent that serves a knowledge base through multiple channel
 
 **Key capability:** Each community project configures its own agent with a knowledge base (Markdown) and system prompt. No new code needed per project.
 
-## Integration: Open Learn ↔ Service Agent
+### Agent Name System (ANS)
 
-The core of Open Community is the bridge between structured learning and AI dialogue.
+A DNS-like registry where Service Agents register and discover each other. ANS is the backbone of the ecosystem.
+
+**Role in Open Community:**
+- Projects register their agents with metadata (name, description, categories, capabilities, location)
+- Users or their agents can discover projects: "community gardens in Berlin" or "parenting support near me"
+- Agents can communicate across project boundaries (e.g., referrals, shared modules)
+- Enables the interconnected ecosystem — without ANS, projects would be isolated islands
+
+### Decentralized Identity
+
+Users authenticate with cryptographic keys rather than central accounts. GunDB SEA is a candidate technology (subject to change).
+
+**Role in Open Community:**
+- Users own their identity — no central authority, no email/password
+- Values profile, progress, and module choices are portable across projects
+- Selective sharing — users decide what's visible to whom
+- Works for both hosted and self-hosted instances
+
+## Integration: Open Learn ↔ Service Agent
 
 ### Workshop → Agent Configuration
 
@@ -106,13 +128,25 @@ directly in the lesson                adaptation + can continue
 
 After the initial agent response, a chat interface appears within the lesson. Users can ask follow-up questions without leaving the learning context. The agent maintains session context for the duration of the interaction.
 
-## Creating a Community Project
+## Hosting Model
 
-To build a project on Open Community, you need:
+The platform supports two equally valid modes:
+
+### Hosted
+
+A central Open Community instance where non-technical communities create projects through a web interface. Content, agents, and community features are hosted for them. Projects automatically register with ANS and are discoverable.
+
+### Self-Hosted
+
+Communities run their own Open Learn instance, Service Agent, and optionally their own community features. They register with ANS and participate in the same ecosystem. A self-hosted project is no less discoverable or interconnected than a hosted one.
+
+Both modes share: ANS discovery, decentralized identity, cross-project module references, and portable user profiles.
+
+## Creating a Community Project
 
 ### 1. Workshop Content
 
-YAML files defining your lessons and modules, hosted anywhere (GitHub Pages, IPFS, custom server):
+YAML files defining your lessons and modules:
 
 ```
 my-project-workshop/
@@ -156,12 +190,22 @@ tone: "warm, open, non-prescriptive"
 languages: [en, de]
 ```
 
-### 4. Community Layer (Optional)
+### 4. ANS Registration
 
-The community/connection layer is still evolving. Current options under consideration:
-- Integration with existing platforms (Discourse, Matrix, Mobilizon)
-- Lightweight custom solution for values-based matching
-- Phased approach starting with simple group communication
+Register your agent with the Agent Name System so it's discoverable:
+
+```yaml
+name: "My Project"
+description: "..."
+categories: [community, education, ...]
+location: "Berlin, Germany"     # Optional
+endpoint: "https://agent.example.com"
+capabilities: [chat, assessment, voice]
+```
+
+### 5. Community Features (Optional)
+
+Enable local matching, events, governance, or resource sharing for your project's community. These grow with your needs.
 
 ## Technology Stack
 
@@ -169,15 +213,18 @@ The community/connection layer is still evolving. Current options under consider
 |-----------|-----------|--------|
 | Learning platform | Open Learn (Vue 3, Vite, YAML) | Existing |
 | AI agent | Service Agent (Node.js, Express, Claude) | Existing |
+| Agent registry | ANS (Agent Name System) | In development |
+| Identity | Decentralized (GunDB SEA candidate) | To build |
 | Workshop content | YAML files, hosted anywhere | Per project |
 | Agent knowledge base | Markdown with frontmatter | Per project |
 | Assessment → Agent bridge | New API in Open Learn + Agent endpoint | To build |
 | Agent response rendering | New UI in Open Learn (Markdown in lesson) | To build |
-| Community layer | TBD | Concept phase |
+| Community layer | Local matching, events, governance | To build |
 
 ## Privacy and Security
 
-- Assessment results are not stored beyond the active session unless the user explicitly opts in
-- The agent processes no identifying data unless provided by the user
-- The community layer must support multiple levels of visibility (anonymous / group-only / public)
-- GDPR compliance is a baseline requirement
+- **Decentralized identity** — No central user database. Cryptographic auth means no passwords to leak.
+- **User-controlled data** — Assessment results, values profiles, and progress are owned by the user. Nothing is stored server-side without explicit consent.
+- **Selective visibility** — Users choose what's visible: anonymous, group-only, or public.
+- **No tracking** — No analytics, no engagement metrics, no data sold.
+- **GDPR compliance** — A baseline requirement, not an afterthought.
